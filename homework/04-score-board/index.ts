@@ -19,6 +19,27 @@ interface Player {
 }
 
 // Write the class ScoreBoard here.
+class ScoreBoard {
+  private players: Player[] = [];
+
+  addPlayer(name: string): void {
+    this.players.push({ name, points: 0 });
+  }
+
+  addPoints(name: string, points: number): void {
+    const player = this.players.find((p) => p.name === name);
+    if (player) player.points += points;
+  }
+
+  get leader(): Player | undefined {
+    if (this.players.length === 0) return undefined;
+    return this.players.reduce((best, p) => (p.points > best.points ? p : best));
+  }
+
+  get total(): number {
+    return this.players.reduce((sum, p) => sum + p.points, 0);
+  }
+}
 
 const board = new ScoreBoard();
 console.log(board.leader?.name ?? "nobody");

@@ -22,7 +22,15 @@ class Cart {
     this.items.push(item);
   }
 
-  // Write the getters count and total here.
+  // Write the getters count and total here 
+
+  get count(): number {
+    return this.items.length;
+  }
+
+  get total(): number {
+    return this.items.reduce((sum, item) => sum + item.price, 0);
+  }
 }
 
 const cart = new Cart();

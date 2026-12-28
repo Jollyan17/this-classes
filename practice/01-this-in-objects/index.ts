@@ -17,6 +17,14 @@ const product = {
   count: 2,
 
   // Write the methods total and label here.
+  // total: ()=> متى نسويها 
+   total() {
+    return this.price*this.count; //Nan Objet is poss 
+  },
+  label(){
+    return `${this.title} X ${this.count} = ${this.total()}`
+  }
+
 };
 
 console.log(product.total());
